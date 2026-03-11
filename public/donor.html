@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blood Link — Donor Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!--   AUTH SCREEN                           -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div id="screen-auth" class="auth-page">
+  <a href="index.html" class="auth-back">← BACK</a>
+
+  <div class="auth-panel-left">
+    <div class="auth-left-tag">DONOR PORTAL</div>
+    <h1 class="auth-left-title">Give<br/>Blood.<br/><em>Save Lives.</em></h1>
+    <p class="auth-left-sub">Join thousands of registered donors. Your blood type may be the exact match a patient needs right now.</p>
+  </div>
+
+  <div class="auth-panel-right">
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">LOGIN</button>
+      <button class="auth-tab" onclick="switchTab('signup')">SIGN UP</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="form-login" class="auth-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">EMAIL ADDRESS</label>
+        <input type="email" id="login-email" class="form-input" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">PASSWORD</label>
+        <input type="password" id="login-password" class="form-input" placeholder="••••••••" required/>
+      </div>
+      <button type="submit" id="btn-login" class="btn btn-primary btn-full" style="margin-top:8px">
+        SIGN IN
+      </button>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="form-signup" class="auth-form" style="display:none" onsubmit="handleSignup(event)">
+      <div class="form-group">
+        <label class="form-label">EMAIL ADDRESS</label>
+        <input type="email" id="signup-email" class="form-input" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">PASSWORD</label>
+        <input type="password" id="signup-password" class="form-input" placeholder="min. 8 characters" required minlength="8"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">CONFIRM PASSWORD</label>
+        <input type="password" id="signup-confirm" class="form-input" placeholder="••••••••" required/>
+      </div>
+      <button type="submit" id="btn-signup" class="btn btn-primary btn-full" style="margin-top:8px">
+        CREATE ACCOUNT
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!--   ONBOARDING SCREEN                     -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div id="screen-onboarding" class="onboarding-page" style="display:none">
+  <div class="onboarding-container">
+    <nav class="top-nav" style="position:fixed">
+      <div class="logo">
+        <span class="logo-drop">⬤</span>
+        <span class="logo-text">BLOOD<span class="logo-accent">LINK</span></span>
+      </div>
+      <button onclick="Auth.logout()" class="btn btn-ghost btn-sm">LOG OUT</button>
+    </nav>
+
+    <div class="step-indicator">
+      <div class="step-dot done" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+    </div>
+
+    <!-- Step 1: Personal -->
+    <div class="onboarding-step active" id="step-1">
+      <div class="step-title">Tell Us<br/>About You.</div>
+      <p class="step-sub">We need a few details to match you with nearby blood requests.</p>
+      <div class="step-form">
+        <div class="form-group">
+          <label class="form-label">FULL NAME</label>
+          <input type="text" id="ob-name" class="form-input" placeholder="Your full name" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">AGE</label>
+            <input type="number" id="ob-age" class="form-input" placeholder="e.g. 25" min="18" max="65" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">WEIGHT (KG)</label>
+            <input type="number" id="ob-weight" class="form-input" placeholder="e.g. 65" min="45" required/>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="goToStep(2)">CONTINUE →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Blood Info -->
+    <div class="onboarding-step" id="step-2">
+      <div class="step-title">Blood<br/>Details.</div>
+      <p class="step-sub">Your blood group determines which requests you'll see.</p>
+      <div class="step-form">
+        <div class="form-group">
+          <label class="form-label">BLOOD GROUP</label>
+          <select id="ob-blood-group" class="form-select" required>
+            <option value="" disabled selected>Select your blood group</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">LAST DONATION DATE (IF ANY)</label>
+          <input type="date" id="ob-last-donation" class="form-input"
+            style="color-scheme:dark" max="" />
+        </div>
+        <div style="display:flex;gap:12px">
+          <button type="button" class="btn btn-ghost" onclick="goToStep(1)">← BACK</button>
+          <button type="button" class="btn btn-primary" style="flex:1" onclick="goToStep(3)">CONTINUE →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Location -->
+    <div class="onboarding-step" id="step-3">
+      <div class="step-title">Your<br/>Location.</div>
+      <p class="step-sub">We use your coordinates to show you requests within 50km of your location.</p>
+      <div class="step-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">LATITUDE</label>
+            <input type="number" id="ob-lat" class="form-input" placeholder="e.g. 13.0827" step="any" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">LONGITUDE</label>
+            <input type="number" id="ob-lng" class="form-input" placeholder="e.g. 80.2707" step="any" required/>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="detectLocation()">
+          📍 Use My Current Location
+        </button>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button type="button" class="btn btn-ghost" onclick="goToStep(2)">← BACK</button>
+          <button type="button" id="btn-onboard-submit" class="btn btn-primary" style="flex:1" onclick="submitOnboarding()">
+            COMPLETE SETUP →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!--   DASHBOARD SCREEN                      -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div id="screen-dashboard" class="dashboard-page" style="display:none">
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-drop">⬤</span>
+        <span class="logo-text">BLOOD<span class="logo-accent">LINK</span></span>
+      </div>
+      <div class="sidebar-user" id="sidebar-email"></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="showSection('requests', this)">
+        <span class="nav-icon">🩸</span> Active Requests
+      </button>
+      <button class="nav-item" onclick="showSection('profile', this)">
+        <span class="nav-icon">👤</span> My Profile
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn btn-ghost btn-full btn-sm" onclick="Auth.logout()">
+        ← LOG OUT
+      </button>
+    </div>
+  </aside>
+
+  <main class="dashboard-content">
+
+    <!-- Active Requests Section -->
+    <div id="section-requests" class="page-section active">
+      <div class="section-header">
+        <div>
+          <div class="section-title">ACTIVE<br/>REQUESTS</div>
+          <div class="section-subtitle">Matching requests for your blood type, within 50km</div>
+        </div>
+        <button onclick="loadRequests()" class="btn btn-ghost btn-sm">↺ REFRESH</button>
+      </div>
+      <div id="requests-grid" class="cards-grid"></div>
+    </div>
+
+    <!-- Profile Section -->
+    <div id="section-profile" class="page-section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">MY<br/>PROFILE</div>
+          <div class="section-subtitle">Your donor information and eligibility status</div>
+        </div>
+      </div>
+      <div id="profile-content" class="profile-grid"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!--   REQUEST DETAIL MODAL                  -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div id="modal-request" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div id="modal-blood-badge" class="modal-blood-big"></div>
+      <button class="modal-close" onclick="closeModal('modal-request')">✕</button>
+    </div>
+    <div id="modal-title" class="modal-title"></div>
+    <div id="modal-subtitle" class="modal-subtitle" style="margin-bottom:28px"></div>
+    <div id="modal-details" class="modal-details"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/donor.js"></script>
+</body>
+</html>

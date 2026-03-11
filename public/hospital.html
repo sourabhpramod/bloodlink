@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blood Link — Hospital Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!--   AUTH SCREEN                           -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div id="screen-auth" class="auth-page">
+  <a href="index.html" class="auth-back">← BACK</a>
+
+  <div class="auth-panel-left">
+    <div class="auth-left-tag">HOSPITAL PORTAL</div>
+    <h1 class="auth-left-title">Blood<br/>When It<br/><em>Matters.</em></h1>
+    <p class="auth-left-sub">Post urgent blood requests and get real-time donor responses — without compromising anyone's privacy.</p>
+  </div>
+
+  <div class="auth-panel-right">
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">LOGIN</button>
+      <button class="auth-tab" onclick="switchTab('signup')">SIGN UP</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="form-login" class="auth-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">HOSPITAL EMAIL</label>
+        <input type="email" id="login-email" class="form-input" placeholder="admin@hospital.com" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">PASSWORD</label>
+        <input type="password" id="login-password" class="form-input" placeholder="••••••••" required/>
+      </div>
+      <button type="submit" id="btn-login" class="btn btn-primary btn-full" style="margin-top:8px">
+        SIGN IN
+      </button>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="form-signup" class="auth-form" style="display:none" onsubmit="handleSignup(event)">
+      <div class="form-group">
+        <label class="form-label">HOSPITAL EMAIL</label>
+        <input type="email" id="signup-email" class="form-input" placeholder="admin@hospital.com" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">PASSWORD</label>
+        <input type="password" id="signup-password" class="form-input" placeholder="min. 8 characters" required minlength="8"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">CONFIRM PASSWORD</label>
+        <input type="password" id="signup-confirm" class="form-input" placeholder="••••••••" required/>
+      </div>
+      <button type="submit" id="btn-signup" class="btn btn-primary btn-full" style="margin-top:8px">
+        CREATE ACCOUNT
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!--   ONBOARDING SCREEN                     -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div id="screen-onboarding" class="onboarding-page" style="display:none">
+  <div class="onboarding-container">
+    <nav class="top-nav" style="position:fixed">
+      <div class="logo">
+        <span class="logo-drop">⬤</span>
+        <span class="logo-text">BLOOD<span class="logo-accent">LINK</span></span>
+      </div>
+      <button onclick="Auth.logout()" class="btn btn-ghost btn-sm">LOG OUT</button>
+    </nav>
+
+    <div class="step-indicator">
+      <div class="step-dot done" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+    </div>
+
+    <!-- Step 1: Hospital Info -->
+    <div class="onboarding-step active" id="step-1">
+      <div class="step-title">Hospital<br/>Details.</div>
+      <p class="step-sub">Tell us about your facility so donors can find and trust you.</p>
+      <div class="step-form">
+        <div class="form-group">
+          <label class="form-label">HOSPITAL / BLOOD BANK NAME</label>
+          <input type="text" id="ob-name" class="form-input" placeholder="e.g. Apollo Hospital Chennai" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">CONTACT NUMBER</label>
+          <input type="tel" id="ob-contact" class="form-input" placeholder="+91 98765 43210" required/>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="goToStep(2)">CONTINUE →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Location -->
+    <div class="onboarding-step" id="step-2">
+      <div class="step-title">Your<br/>Location.</div>
+      <p class="step-sub">We use your hospital's coordinates to find donors within a 50km radius.</p>
+      <div class="step-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">LATITUDE</label>
+            <input type="number" id="ob-lat" class="form-input" placeholder="e.g. 13.0827" step="any" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">LONGITUDE</label>
+            <input type="number" id="ob-lng" class="form-input" placeholder="e.g. 80.2707" step="any" required/>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="detectLocation()">
+          📍 Use Current Location
+        </button>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button type="button" class="btn btn-ghost" onclick="goToStep(1)">← BACK</button>
+          <button type="button" id="btn-onboard-submit" class="btn btn-primary" style="flex:1" onclick="submitOnboarding()">
+            COMPLETE SETUP →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!--   DASHBOARD SCREEN                      -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div id="screen-dashboard" class="dashboard-page" style="display:none">
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-drop">⬤</span>
+        <span class="logo-text">BLOOD<span class="logo-accent">LINK</span></span>
+      </div>
+      <div class="sidebar-user" id="sidebar-email"></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="showSection('requests', this)">
+        <span class="nav-icon">📋</span> Blood Requests
+      </button>
+      <button class="nav-item" onclick="showSection('create', this)">
+        <span class="nav-icon">＋</span> New Request
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn btn-ghost btn-full btn-sm" onclick="Auth.logout()">
+        ← LOG OUT
+      </button>
+    </div>
+  </aside>
+
+  <main class="dashboard-content">
+
+    <!-- My Requests Section -->
+    <div id="section-requests" class="page-section active">
+      <div class="section-header">
+        <div>
+          <div class="section-title">BLOOD<br/>REQUESTS</div>
+          <div class="section-subtitle">All active and fulfilled requests from your facility</div>
+        </div>
+        <button onclick="loadRequests()" class="btn btn-ghost btn-sm">↺ REFRESH</button>
+      </div>
+      <div id="requests-grid" class="cards-grid"></div>
+    </div>
+
+    <!-- Create Request Section -->
+    <div id="section-create" class="page-section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">NEW<br/>REQUEST</div>
+          <div class="section-subtitle">Post a blood request — eligible donors in range will see it</div>
+        </div>
+      </div>
+
+      <div class="create-request-section">
+        <div class="create-form-title">Request Details</div>
+        <form id="form-create-request" class="step-form" onsubmit="createRequest(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">BLOOD GROUP NEEDED</label>
+              <select id="req-blood-group" class="form-select" required>
+                <option value="" disabled selected>Select blood group</option>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option>
+                <option>O+</option><option>O-</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">URGENCY LEVEL</label>
+              <select id="req-urgency" class="form-select">
+                <option value="Standard">Standard</option>
+                <option value="Emergency">Emergency</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">UNITS NEEDED</label>
+            <input type="number" id="req-units" class="form-input" value="1" min="1" max="20"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ADDITIONAL NOTES (OPTIONAL)</label>
+            <input type="text" id="req-notes" class="form-input" placeholder="e.g. Patient undergoing surgery, urgent requirement"/>
+          </div>
+          <button type="submit" id="btn-create" class="btn btn-primary" style="align-self:flex-start;min-width:200px">
+            POST REQUEST
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!--   DELETE CONFIRM MODAL                  -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div id="modal-delete" class="modal-overlay">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <div style="font-family:var(--font-display);font-size:28px;color:var(--bone)">DELETE REQUEST?</div>
+      <button class="modal-close" onclick="closeModal('modal-delete')">✕</button>
+    </div>
+    <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:28px">
+      This will permanently remove the blood request. Donors who haven't responded will no longer see it.
+    </p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('modal-delete')">CANCEL</button>
+      <button class="btn btn-danger" style="flex:1" id="btn-confirm-delete" onclick="confirmDelete()">DELETE</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/hospital.js"></script>
+</body>
+</html>
